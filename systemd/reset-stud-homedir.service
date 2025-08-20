@@ -1,0 +1,14 @@
+[Unit]
+Description=Startup Cleanup Script for User stud
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/reset_home_dir.sh
+User=stud
+WorkingDirectory=/home/stud
+Environment=HOME=/home/stud
+RemainAfterExit=true
+
+[Install]
+WantedBy=multi-user.target
